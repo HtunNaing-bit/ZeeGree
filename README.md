@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ZeeGree
 
-## Getting Started
+ZeeGree is a marketplace for Rakhine State, Myanmar. Customers browse selected products sourced from India and locally available goods, see prices in MMK, and complete a demonstration checkout.
 
-First, run the development server:
+This repository currently contains **Phase 1**: a responsive storefront prototype with sample catalog, cart, checkout, sandbox payments, orders, request-a-product, Local Mart, and support.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Myanmar is the default language. Use the language switcher for Rakhine or English.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Useful commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build
+```
 
-## Learn More
+## Demonstration notes
 
-To learn more about Next.js, take a look at the following resources:
+- Prices, reviews, inventory, orders, and payments are sample data.
+- Payment destinations are sandbox placeholders. Do not send real money.
+- A payment screenshot never confirms an order.
+- The demo account does not collect real personal information. Any 6-digit code signs in.
+- Cart, wishlist, and preferences stay in the browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md)
+- [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)
+- [ARCHITECTURE.md](./ARCHITECTURE.md)
+- [ROADMAP.md](./ROADMAP.md)
+- [TRANSLATION_REVIEW.md](./TRANSLATION_REVIEW.md)
+- [PHASE_1_REPORT.md](./PHASE_1_REPORT.md)

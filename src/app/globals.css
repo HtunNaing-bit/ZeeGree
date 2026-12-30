@@ -1,26 +1,295 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Noto Sans Myanmar";
+  src: url("/fonts/NotoSansMyanmar-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-myanmar: "Noto Sans Myanmar", "Padauk", sans-serif;
+  --zg-brand: #e52521;
+  --zg-primary: #c91d19;
+  --zg-primary-hover: #ad1613;
+  --zg-coral: #e52521;
+  --zg-white: #ffffff;
+  --zg-bg: #f5f6f8;
+  --zg-soft-red: #fff2f0;
+  --zg-text: #171717;
+  --zg-text-secondary: #60646c;
+  --zg-text-muted: #60646c;
+  --zg-border: #e8e9ec;
+  --zg-image: #f7f7f7;
+  --zg-success: #148456;
+  --zg-warning: #a85b08;
+  --zg-error: #c91d19;
+  --zg-space-1: 4px;
+  --zg-space-2: 8px;
+  --zg-space-3: 12px;
+  --zg-space-4: 16px;
+  --zg-space-5: 20px;
+  --zg-space-6: 24px;
+  --zg-space-8: 32px;
+  --zg-space-10: 40px;
+  --zg-space-12: 48px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #c91d19;
+  --color-primary-hover: #ad1613;
+  --color-brand: #e52521;
+  --color-coral: #e52521;
+  --color-navy: #171717;
+  --color-navy-deep: #171717;
+  --color-ocean: #171717;
+  --color-soft-red: #fff2f0;
+  --color-soft-blue: #f5f6f8;
+  --color-crimson: #c91d19;
+  --color-header: #ffffff;
+  --color-header-sub: #ffffff;
+  --color-burgundy: #ad1613;
+  --color-gold: #c91d19;
+  --color-ivory: #f5f6f8;
+  --color-rose: #fff2f0;
+  --color-charcoal: #171717;
+  --color-muted: #60646c;
+  --color-line: #e8e9ec;
+  --color-success: #148456;
+  --color-warning: #a85b08;
+  --color-error: #c91d19;
+  --color-background: #f5f6f8;
+  --color-foreground: #171717;
+  --font-sans: var(--font-inter), var(--font-myanmar), ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-background);
+  color: var(--color-charcoal);
+  scroll-padding-top: 8.5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100%;
+  background: var(--color-background);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+}
+
+html[lang="my"] {
+  --font-sans: var(--font-myanmar), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+html[lang="my"] body {
+  font-family: var(--font-sans);
+  line-height: 1.7;
+}
+
+html[lang="my"] h1,
+html[lang="my"] h2,
+html[lang="my"] h3 {
+  line-height: 1.5;
+}
+
+input,
+select,
+textarea,
+button {
+  line-height: 1.5;
+}
+
+html[lang="my"] input,
+html[lang="my"] select,
+html[lang="my"] textarea {
+  line-height: 1.7;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid #c91d19;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.zg-container {
+  width: min(1520px, calc(100% - 24px));
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .zg-container {
+    width: min(1520px, calc(100% - 40px));
+  }
+}
+
+@media (min-width: 1280px) {
+  .zg-container {
+    width: min(1520px, calc(100% - 64px));
+  }
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+
+@media (min-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .product-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1440px) {
+  .product-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1600px) {
+  .product-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+.product-shelf {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 10px) / 2);
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.product-shelf::-webkit-scrollbar {
+  display: none;
+}
+
+.product-shelf > * {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .product-shelf {
+    grid-auto-columns: calc((100% - 32px) / 3);
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .product-shelf {
+    grid-auto-columns: calc((100% - 64px) / 5);
+  }
+}
+
+@media (min-width: 1280px) {
+  .product-shelf {
+    grid-auto-columns: calc((100% - 80px) / 6);
+  }
+}
+
+@media (min-width: 1600px) {
+  .product-shelf {
+    grid-auto-columns: calc((100% - 96px) / 7);
+  }
+}
+
+.zg-hscroll {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.zg-hscroll::-webkit-scrollbar {
+  display: none;
+}
+
+.category-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 24px) / 5);
+  gap: 6px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 2px 0 4px;
+}
+
+.category-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.category-rail > * {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .category-rail {
+    grid-auto-columns: 88px;
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .category-rail {
+    grid-auto-columns: calc((100% - 176px) / 12);
+  }
+}
+
+html[data-low-data="1"] .zg-campaign-photo {
+  display: none;
+}
+
+.zg-toast-in {
+  animation: zg-toast 160ms ease-out;
+}
+
+@keyframes zg-toast {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
